@@ -7,7 +7,7 @@
 
 # Site Settings
 title: "WeiJia Dou (窦为嘉)"
-description: "Academic Homepage of WeiJia Dou. Incoming Ph.D. student at Fudan University. Research interests: 3D Computer Vision, AIGC, and World Models."
+description: "Academic Homepage of WeiJia Dou. Incoming Ph.D. student at Fudan University. Research interests: geometry-grounded visual foundation models, structured world models, and persistent video generation."
 repository: ""
 google_scholar_stats_use_cdn: true
 
@@ -35,8 +35,8 @@ author:
   phd_start: "Fall 2026"
   phd_advisor: "Prof. Siyu Zhu"
   phd_advisor_link: "https://sites.google.com/site/zhusiyucs/home"
-  research_focus: "Generative world models and 3D vision, with a focus on interactive video models that are geometrically and physically consistent."
-  collaboration_status: "Open to collaboration on video generation and world model; please reach out for citation questions or joint research."
+  research_focus: "Structured visual representation learning for 3D perception and video generation, focusing on geometric consistency, object persistence, and long-horizon coherence."
+  collaboration_status: "Open to collaboration on structured world models and 3D-consistent video generation; please reach out for citation or joint research."
   featured_paper_badge: "ICLR 2026"
   pubmed:
   googlescholar: "https://scholar.google.com/citations?user=ivv7mSwAAAAJ"
