@@ -77,6 +77,11 @@ include:
   - files
 exclude:
   - docs
+  - reports
+  - PRODUCT.md
+  - DESIGN.md
+  - .agent
+  - .impeccable
   - google_scholar_crawler
   - "*.sublime-project"
   - "*.sublime-workspace"

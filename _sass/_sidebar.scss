@@ -71,9 +71,9 @@
 .profile_box{
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
-  gap: 0.75rem;
-  align-items: start;
-  padding: 0.55rem 0;
+  gap: 0.65rem 0.85rem;
+  align-items: center;
+  padding: 0.4rem 0 0.6rem;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -148,7 +148,7 @@
 
 .author__bio {
   margin: 0;
-  color: mix(#000, $text-color, 10%);
+  color: $dark-gray;
 
   @include breakpoint($large) {
     margin-top: 0;
@@ -157,18 +157,28 @@
 }
 
 .author__urls-wrapper {
+  grid-column: 1 / -1;
+  min-width: 0;
   display: block;
   font-family: $sans-serif;
   margin-left: 0;
 }
 
 .author__urls {
-  display: grid;
-  gap: 0.16rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.65rem;
   margin: 0;
-  padding: 0.62rem 0 0;
+  padding: 0.55rem 0 0;
   list-style: none;
   border-top: 1px solid mix(#fff, $primary-color, 86%);
+
+  @include breakpoint($large) {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.62rem 0 0;
+  }
 
   li {
     white-space: normal;
@@ -178,18 +188,175 @@
   a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.42rem;
-    padding: 0.14rem 0.16rem;
-    color: inherit;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.45rem 0.82rem;
+    color: $primary-color;
     font-size: 0.88rem;
-    border-radius: 4px;
+    font-weight: 600;
+    border: 1px solid mix(#fff, $primary-color, 74%);
+    border-radius: 999px;
+    background: mix(#fff, $primary-color, 96%);
     overflow-wrap: anywhere;
     text-decoration: none;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 
     &:hover {
+      background: mix(#fff, $primary-color, 89%);
+      border-color: mix(#fff, $primary-color, 50%);
+      color: mix(#000, $primary-color, 18%);
+      text-decoration: none;
+    }
+
+    @include breakpoint($large) {
+      justify-content: flex-start;
+      padding: 0.45rem 0.4rem;
+      border: 0;
+      border-radius: 8px;
       background: transparent;
-      color: $primary-color;
-      text-decoration: underline;
+      color: inherit;
+      font-weight: 500;
+
+      &:hover {
+        background: mix(#fff, $primary-color, 93%);
+        color: $primary-color;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .author__email-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    max-width: 100%;
+    min-width: 0;
+
+    @include breakpoint($large) {
+      display: flex;
+      width: 100%;
+      gap: 0.14rem;
+    }
+  }
+
+  .author__email-link {
+    font-size: 0.78rem;
+    padding: 0.45rem 0.68rem;
+    gap: 0.36rem;
+    min-width: 0;
+    flex: 0 1 auto;
+
+    span {
+      overflow-wrap: anywhere;
+    }
+
+    @include breakpoint($large) {
+      padding: 0.42rem 0.12rem 0.42rem 0.36rem;
+      gap: 0.28rem;
+      font-size: 0.72rem;
+      letter-spacing: -0.012em;
+      white-space: nowrap;
+
+      span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        overflow-wrap: normal;
+      }
+    }
+  }
+
+  .author__copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid mix(#fff, $primary-color, 74%);
+    border-radius: 999px;
+    background: mix(#fff, $primary-color, 96%);
+    color: $primary-color;
+    line-height: 1;
+    cursor: pointer;
+    appearance: none;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+
+    svg {
+      display: block;
+      flex: 0 0 auto;
+    }
+
+    &:hover {
+      background: mix(#fff, $primary-color, 89%);
+      border-color: mix(#fff, $primary-color, 50%);
+      color: mix(#000, $primary-color, 18%);
+    }
+
+    &:focus-visible {
+      @extend %tab-focus;
+      outline-offset: 2px;
+      border-radius: 999px;
+    }
+
+    .author__check-icon {
+      display: none;
+    }
+
+    &.is-copied {
+      background: mix(#fff, $success-color, 90%);
+      border-color: mix(#fff, $success-color, 45%);
+      color: mix(#000, $success-color, 25%);
+
+      .author__copy-icon {
+        display: none;
+      }
+
+      .author__check-icon {
+        display: block;
+      }
+    }
+
+    &.is-error {
+      background: mix(#fff, $danger-color, 92%);
+      border-color: mix(#fff, $danger-color, 55%);
+      color: mix(#000, $danger-color, 18%);
+    }
+
+    @include breakpoint($large) {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      min-height: 30px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: $dark-gray;
+
+      svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      &:hover {
+        background: mix(#fff, $primary-color, 92%);
+        border-color: mix(#fff, $primary-color, 80%);
+        color: $primary-color;
+      }
+
+      &:focus-visible {
+        border-radius: 7px;
+      }
+
+      &.is-copied {
+        background: mix(#fff, $success-color, 90%);
+        border-color: mix(#fff, $success-color, 55%);
+        color: mix(#000, $success-color, 25%);
+      }
     }
   }
 }
@@ -198,14 +365,24 @@
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
-  padding: 0.1rem 0.18rem;
-  color: mix(#000, $text-color, 8%);
+  min-height: 44px;
+  padding: 0.45rem 0.2rem;
+  color: $dark-gray;
   font-size: 0.86rem;
+
+  @include breakpoint($large) {
+    min-height: 0;
+    padding: 0.2rem 0.4rem;
+  }
 }
 
 .author__summary {
-  margin: 0 0 0.75rem;
-  color: mix(#000, $text-color, 10%);
+  margin: 0 0 0.55rem;
+  color: $dark-gray;
   line-height: 1.55;
   font-size: 0.86rem;
+
+  @include breakpoint($large) {
+    margin: 0 0 0.75rem;
+  }
 }

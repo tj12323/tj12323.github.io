@@ -174,8 +174,16 @@
 
 .greedy-nav {
   position: relative;
-  min-width: 250px;
-  padding: 0.22rem 3.45rem 0.22rem 0.24rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.24rem;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  min-width: 0;
+  min-height: calc(44px + 0.48rem);
+  padding: 0.24rem;
   border: 1px solid mix(#fff, $primary-color, 68%);
   border-radius: 999px;
   background: linear-gradient(
@@ -188,7 +196,6 @@
     inset 0 1px 0 rgba(#fff, 0.88);
 
   a {
-    display: block;
     margin: 0;
     padding: 0.46rem 0.88rem;
     min-height: 44px;
@@ -226,7 +233,20 @@
       color: $masthead-link-color-hover;
       background: mix(#fff, $primary-color, 88%);
       border-color: mix(#fff, $primary-color, 56%);
+      text-decoration: none;
       transform: translateY(-1px);
+    }
+
+    &.is-active:hover,
+    &[aria-current="location"]:hover {
+      color: #fff;
+      border-color: mix(#000, $primary-color, 22%);
+      background: linear-gradient(
+        180deg,
+        mix(#000, $primary-color, 10%) 0,
+        mix(#000, $primary-color, 20%) 100%
+      );
+      text-decoration: none;
     }
 
     &:focus-visible {
@@ -236,10 +256,13 @@
   }
 
   button {
-    position: absolute;
-    top: 50%;
-    right: 0.24rem;
-    transform: translateY(-50%);
+    position: relative;
+    order: 2;
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 44px;
     height: 44px;
     min-width: 44px;
@@ -255,6 +278,44 @@
     color: #fff;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba($primary-color, 0.26);
+    z-index: 2;
+
+    &.hidden {
+      display: none;
+      visibility: hidden;
+    }
+
+    .navicon {
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+
+      &:before,
+      &:after {
+        width: 20px;
+        height: 2px;
+        border-radius: 2px;
+      }
+
+      &:before {
+        top: -6px;
+      }
+
+      &:after {
+        bottom: -6px;
+      }
+    }
+
+    &.close .navicon {
+      background: transparent;
+
+      &:before,
+      &:after {
+        top: 0;
+        bottom: auto;
+        width: 20px;
+      }
+    }
 
     &:focus-visible {
       @extend %tab-focus;
@@ -263,22 +324,57 @@
   }
 
   .visible-links {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
     display: flex;
     align-items: center;
-    gap: 0.16rem;
-    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.24rem;
+    flex-wrap: wrap;
 
     li {
       display: block;
+      flex: 1 1 auto;
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+    }
+  }
+
+  &.js-greedy-ready .visible-links {
+    flex-wrap: nowrap;
+    overflow: hidden;
+    padding: 4px 0;
+    margin: -4px 0;
+  }
+
+  &.has-overflow .visible-links,
+  &.is-measuring .visible-links {
+    justify-content: flex-start;
+    gap: 0.16rem;
+
+    li {
       flex: 0 0 auto;
+    }
+
+    a {
+      width: auto;
+      justify-content: flex-start;
     }
   }
 
   .hidden-links {
     position: absolute;
-    top: 100%;
-    right: 0;
-    margin-top: 0.5rem;
+    top: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    z-index: 20;
+    min-width: min(16rem, calc(100vw - 1.5rem));
+    max-width: calc(100vw - 1.5rem);
+    margin: 0;
     padding: 0.36rem;
     border: 1px solid mix(#fff, $primary-color, 72%);
     border-radius: 0.9rem;
@@ -286,6 +382,11 @@
     box-shadow:
       0 10px 24px rgba($primary-color, 0.18),
       0 4px 10px rgba(#000, 0.08);
+
+    &.hidden {
+      display: none;
+      visibility: hidden;
+    }
 
     a {
       margin: 0;
@@ -303,6 +404,7 @@
         color: $masthead-link-color-hover;
         background: mix(#fff, $primary-color, 86%);
         border-color: mix(#fff, $primary-color, 62%);
+        text-decoration: none;
       }
 
       &.is-active,
@@ -321,7 +423,7 @@
       content: "";
       position: absolute;
       top: -11px;
-      right: 10px;
+      inset-inline-end: 14px;
       width: 0;
       border-style: solid;
       border-width: 0 10px 10px;
@@ -334,7 +436,7 @@
       content: "";
       position: absolute;
       top: -10px;
-      right: 10px;
+      inset-inline-end: 14px;
       width: 0;
       border-style: solid;
       border-width: 0 10px 10px;
@@ -357,7 +459,7 @@
 @media (max-width: 768px) {
   .greedy-nav {
     min-width: 0;
-    padding: 0.2rem 3.2rem 0.2rem 0.18rem;
+    padding: 0.2rem;
     border-radius: 14px;
 
     a {
@@ -366,7 +468,6 @@
     }
 
     button {
-      right: 0.16rem;
       width: 44px;
       height: 44px;
       min-width: 44px;
@@ -374,9 +475,10 @@
     }
 
     .hidden-links {
-      right: 0;
-      left: 0;
-      margin-top: 0.38rem;
+      top: calc(100% + 0.45rem);
+      inset-inline: 0;
+      min-width: 0;
+      max-width: none;
     }
 
     .hidden-links a {

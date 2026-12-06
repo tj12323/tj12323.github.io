@@ -1,130 +1,287 @@
-<div class="paper-box paper-box--featured">
-  <div class="paper-box-image">
-    <div>
-      <div class="badge">ECCV 2026</div>
-      <picture>
-        <source
-          type="image/webp"
-          srcset="
-            images/sgc-480.webp   480w,
-            images/sgc-768.webp   768w,
-            images/sgc-1024.webp 1024w
-          "
-          sizes="(max-width: 768px) 100vw, 34vw"
-        />
-        <img
-          src="images/sgc-1024.png"
-          alt="SGC"
-          width="1024"
-          height="534"
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
-    </div>
-  </div>
-
-  <div class="paper-box-text">
-    <div class="paper-title">
+<article class="paper-box paper-box--featured">
+  <div class="paper-box-head">
+    <h3 class="paper-title">
       Measuring 3D Spatial Geometric Consistency in Dynamic Video Generation
-    </div>
+    </h3>
 
     <div class="paper-authors">
       <strong>Weijia Dou</strong><sup>1</sup>, Wenzhao Zheng<sup>1</sup>,
       Weiliang Chen, Yu Zheng, Jie Zhou, Jiwen Lu<sup>&#9993;</sup>
     </div>
 
-    <div class="paper-venue">
-      European Conference on Computer Vision (ECCV), 2026
+    <div class="paper-meta-row">
+      <div class="paper-venue-line">
+        <span class="badge">ECCV 2026</span>
+        <span class="paper-venue">
+          European Conference on Computer Vision (ECCV), 2026
+        </span>
+      </div>
+
+      <div class="meta-links">
+        <a
+          class="meta-link"
+          href="https://link.springer.com/chapter/10.1007/978-3-032-36846-1_8"
+          >Paper (Springer)</a
+        >
+        <a class="meta-link" href="https://arxiv.org/abs/2603.19048">arXiv</a>
+        <a class="meta-link" href="https://github.com/tj12323/SGC">Code</a>
+        <button
+          type="button"
+          class="meta-link meta-link--bibtex"
+          aria-expanded="false"
+          aria-controls="bibtex-sgc"
+        >
+          <span>BibTeX</span>
+          <svg
+            class="bibtex-chevron"
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <div class="meta-links">
-      <a class="meta-link" href="https://arxiv.org/abs/2603.19048">arXiv</a>
-      <!-- <a class="meta-link" href="https://openreview.net/forum?id=mN49LupE8l">OpenReview</a> -->
-      <a class="meta-link" href="https://github.com/tj12323/SGC">Code</a>
-    </div>
-
-    <div class="paper-abstract">
-      <ul>
-        <li>
-          Introduced <b>SGC</b>, a diagnostic metric for evaluating 3D spatial
-          geometric consistency in generated videos.
-        </li>
-        <li>
-          Disentangled static background stability from foreground dynamics via
-          motion segmentation, depth estimation, and local camera pose
-          divergence.
-        </li>
-        <li>
-          Revealed critical 3D geometric failures missed by FVD, VBench, and 2D
-          consistency metrics across <b>1,296</b> real and generated videos.
-        </li>
-      </ul>
+    <div id="bibtex-sgc" class="bibtex-drawer" hidden>
+      <div class="bibtex-toolbar">
+        <span class="bibtex-key">BIBTEX &middot; dou2026sgc</span>
+        <button
+          type="button"
+          class="bibtex-copy-btn"
+          data-copy-target="bibtex-code-sgc"
+          aria-label="Copy BibTeX for SGC"
+        >
+          <svg
+            class="bibtex-copy-icon"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <svg
+            class="bibtex-check-icon"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span class="bibtex-copy-label">Copy BibTeX</span>
+        </button>
+      </div>
+      <pre class="bibtex-code"><code id="bibtex-code-sgc">@inproceedings{dou2026sgc,
+  author    = {Dou, Weijia and Zheng, Wenzhao and Chen, Weiliang and Zheng, Yu and Zhou, Jie and Lu, Jiwen},
+  title     = {Measuring 3D Spatial Geometric Consistency in Dynamic Video Generation},
+  booktitle = {Computer Vision -- ECCV 2026},
+  year      = {2026},
+  publisher = {Springer Nature Switzerland},
+  address   = {Cham},
+  pages     = {130--148},
+  isbn      = {978-3-032-36846-1}
+}</code></pre>
+      <span class="visually-hidden bibtex-live" role="status" aria-live="polite"></span>
     </div>
   </div>
-</div>
 
-<div class="paper-box paper-box--featured">
-  <div class="paper-box-image">
-    <div>
-      <div class="badge">ICLR 2026</div>
-      <picture>
-        <source
-          type="image/webp"
-          srcset="
-            images/geopurify-480.webp   480w,
-            images/geopurify-768.webp   768w,
-            images/geopurify-1024.webp 1024w
-          "
-          sizes="(max-width: 768px) 100vw, 34vw"
-        />
-        <img
-          src="images/geopurify-1024.png"
-          alt="GeoPurify"
-          width="1024"
-          height="534"
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
-    </div>
+  <figure class="paper-box-image">
+    <picture>
+      <source
+        type="image/webp"
+        srcset="
+          images/sgc-480.webp   480w,
+          images/sgc-768.webp   768w,
+          images/sgc-1024.webp 1024w
+        "
+        sizes="(max-width: 768px) 100vw, 920px"
+      />
+      <img
+        src="images/sgc-1024.png"
+        alt="Overview diagram of SGC: measuring 3D spatial geometric consistency in dynamic video generation"
+        width="1024"
+        height="296"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  </figure>
+
+  <div class="paper-abstract">
+    <ul>
+      <li>
+        Introduced <b>SGC</b>, a diagnostic metric for evaluating 3D spatial
+        geometric consistency in generated videos.
+      </li>
+      <li>
+        Disentangled static background stability from foreground dynamics via
+        motion segmentation, depth estimation, and local camera pose
+        divergence.
+      </li>
+      <li>
+        Revealed critical 3D geometric failures missed by FVD, VBench, and 2D
+        consistency metrics across <b>1,296</b> real and generated videos.
+      </li>
+    </ul>
   </div>
+</article>
 
-  <div class="paper-box-text">
-    <div class="paper-title">
+<article class="paper-box paper-box--featured">
+  <div class="paper-box-head">
+    <h3 class="paper-title">
       GeoPurify: A Data-Efficient Geometric Distillation Framework for
       Open-Vocabulary 3D Segmentation
-    </div>
+    </h3>
 
     <div class="paper-authors">
       <strong>Weijia Dou</strong>, Xu Zhang, Yi Bin<sup>&#9993;</sup>, Jian Liu,
       Bo Peng, Guoqing Wang, Yang Yang, Heng Tao Shen
     </div>
 
-    <div class="paper-venue">
-      The 14th International Conference on Learning Representations (ICLR), 2026
+    <div class="paper-meta-row">
+      <div class="paper-venue-line">
+        <span class="badge">ICLR 2026</span>
+        <span class="paper-venue">
+          The 14th International Conference on Learning Representations (ICLR), 2026
+        </span>
+      </div>
+
+      <div class="meta-links">
+        <a class="meta-link" href="https://arxiv.org/abs/2510.02186">arXiv</a>
+        <a class="meta-link" href="https://openreview.net/forum?id=mN49LupE8l"
+          >OpenReview</a
+        >
+        <a class="meta-link" href="https://github.com/tj12323/GeoPurify">Code</a>
+        <button
+          type="button"
+          class="meta-link meta-link--bibtex"
+          aria-expanded="false"
+          aria-controls="bibtex-geopurify"
+        >
+          <span>BibTeX</span>
+          <svg
+            class="bibtex-chevron"
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <div class="meta-links">
-      <a class="meta-link" href="https://arxiv.org/abs/2510.02186">arXiv</a>
-      <a class="meta-link" href="https://openreview.net/forum?id=mN49LupE8l"
-        >OpenReview</a
-      >
-      <a class="meta-link" href="https://github.com/tj12323/GeoPurify">Code</a>
-    </div>
-
-    <div class="paper-abstract">
-      <ul>
-        <li>
-          Diagnosed feature inconsistency when projecting 2D VLM features into
-          3D.
-        </li>
-        <li>
-          Proposed <b>GeoPurify</b> with geometric contrastive distillation to
-          recover latent 3D structure.
-        </li>
-        <li>Reached SOTA with only <b>~1.5%</b> annotated data.</li>
-      </ul>
+    <div id="bibtex-geopurify" class="bibtex-drawer" hidden>
+      <div class="bibtex-toolbar">
+        <span class="bibtex-key">BIBTEX &middot; dou2026geopurify</span>
+        <button
+          type="button"
+          class="bibtex-copy-btn"
+          data-copy-target="bibtex-code-geopurify"
+          aria-label="Copy BibTeX for GeoPurify"
+        >
+          <svg
+            class="bibtex-copy-icon"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <svg
+            class="bibtex-check-icon"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span class="bibtex-copy-label">Copy BibTeX</span>
+        </button>
+      </div>
+      <pre class="bibtex-code"><code id="bibtex-code-geopurify">@inproceedings{dou2026geopurify,
+  title     = {GeoPurify: A Data-Efficient Geometric Distillation Framework for Open-Vocabulary 3D Segmentation},
+  author    = {Weijia Dou and Xu Zhang and Yi Bin and Jian Liu and Bo Peng and Guoqing Wang and Yang Yang and Heng Tao Shen},
+  booktitle = {The Fourteenth International Conference on Learning Representations},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=mN49LupE8l}
+}</code></pre>
+      <span class="visually-hidden bibtex-live" role="status" aria-live="polite"></span>
     </div>
   </div>
-</div>
+
+  <figure class="paper-box-image">
+    <picture>
+      <source
+        type="image/webp"
+        srcset="
+          images/geopurify-480.webp?v={{ site.time | date: '%s' }}   480w,
+          images/geopurify-768.webp?v={{ site.time | date: '%s' }}   768w,
+          images/geopurify-1024.webp?v={{ site.time | date: '%s' }} 1024w
+        "
+        sizes="(max-width: 768px) 100vw, 920px"
+      />
+      <img
+        src="images/geopurify-1024.png?v={{ site.time | date: '%s' }}"
+        alt="Architecture diagram of GeoPurify: geometric contrastive distillation for open-vocabulary 3D segmentation"
+        width="1024"
+        height="504"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  </figure>
+
+  <div class="paper-abstract">
+    <ul>
+      <li>
+        Diagnosed feature inconsistency when projecting 2D VLM features into
+        3D.
+      </li>
+      <li>
+        Proposed <b>GeoPurify</b> with geometric contrastive distillation to
+        recover latent 3D structure.
+      </li>
+      <li>Reached SOTA with only <b>~1.5%</b> annotated data.</li>
+    </ul>
+  </div>
+</article>

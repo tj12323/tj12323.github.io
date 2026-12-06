@@ -8,22 +8,10 @@ redirect_from:
   - /about.html
 ---
 
-{% if site.google_scholar_stats_use_cdn %}
-{% assign gsDataBaseUrl = "https://cdn.jsdelivr.net/gh/" | append: site.repository | append: "@" %}
-{% else %}
-{% assign gsDataBaseUrl = "https://raw.githubusercontent.com/" | append: site.repository | append: "/" %}
-{% endif %}
-{% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
-
-<div class="anchor" id="about-me" aria-hidden="true"></div>
-
 {% include hero-grid.html %}
-
-{% include action-rail.html %}
 
 ## Research Updates {#research-updates}
 
-<p class="section-lead">Recent milestones relevant for citation and collaboration.</p>
 <div class="news-box">
 <ul>
   <li><i>2026.07</i>: <b>SGC</b> was accepted to <b>ECCV 2026</b>.</li>
@@ -32,9 +20,9 @@ redirect_from:
 </ul>
 </div>
 
-## Selected Publication {#selected-publication}
+## Selected Publications {#selected-publication}
 
-<p class="section-lead">Primary evidence block. If you plan to cite or collaborate, start here.</p>
+<p class="section-lead">Peer-reviewed papers on 3D perception and video generation, with code and BibTeX.</p>
 {% include featured-paper.html %}
 
 ## Research Experience {#research-experience}

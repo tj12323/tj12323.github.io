@@ -5,19 +5,15 @@
 <div itemscope itemtype="http://schema.org/Person" class="profile_box">
 
   <div class="author__avatar">
-    <img src="{{ author.avatar }}" class="author__avatar" alt="{{ author.name }}">
+    <img src="{{ author.avatar }}" alt="{{ author.name }}">
   </div>
 
   <div class="author__content">
-    <h3 class="author__name">{{ author.name }}</h3>
+    <h1 class="author__name">{{ author.name }}</h1>
     {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
   </div>
 
   <div class="author__urls-wrapper">
-    {% if site.description %}
-      <p class="author__summary">{{ site.description }}</p>
-    {% endif %}
-
     <ul class="author__urls social-icons">
       {% if author.location %}
         <li class="author__meta-item"><i class="ph ph-map-pin" aria-hidden="true"></i><span>{{ author.location }}</span></li>
@@ -27,7 +23,19 @@
       {% endif %}
 
       {% if author.email %}
-        <li><a href="mailto:{{ author.email }}"><i class="ph ph-envelope-simple" aria-hidden="true"></i><span>Email</span></a></li>
+        <li class="author__email-item">
+          <a class="author__email-link" href="mailto:{{ author.email }}" aria-label="Send email to {{ author.email }}"><i class="ph ph-envelope-simple" aria-hidden="true"></i><span>{{ author.email }}</span></a>
+          <button type="button" class="author__copy-btn" data-copy-text="{{ author.email }}" title="Copy email" aria-label="Copy email address {{ author.email }}">
+            <svg class="author__copy-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <svg class="author__check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </button>
+          <span class="visually-hidden author__copy-live" role="status" aria-live="polite"></span>
+        </li>
       {% endif %}
       {% if author.googlescholar %}
         <li><a href="{{ author.googlescholar }}"><i class="ph ph-graduation-cap" aria-hidden="true"></i><span>Google Scholar</span></a></li>
